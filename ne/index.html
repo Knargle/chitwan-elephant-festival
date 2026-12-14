@@ -184,16 +184,6 @@
     background: #000;
   }
   .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
-  .tabs button {
-    font: 600 16px/1.2 Inter, sans-serif; color: #ebe8e3; text-align: left; cursor: pointer;
-    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-    border-radius: 0; padding: 14px 16px;
-  }
-  .tabs button small { display: block; font-weight: 400; font-size: 13px; color: var(--on-dark-muted); margin-top: 4px; }
-  .tabs button:hover { background: rgba(255,255,255,.1); }
-  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .tabs button[aria-selected="true"] small { color: #ebe8e3; }
   /* ---------- More photos: thumbnail strip under the opening photo ---------- */
   .more-photos { margin-top: 18px; }
   .more-photos p { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-muted); margin: 0 0 8px; }
@@ -302,7 +292,6 @@
     .event.feature { display: flex; }
     .event.feature .event-photo { aspect-ratio: 16 / 7; height: auto; min-height: 0; }
     .stat-grid { grid-template-columns: repeat(2, 1fr); }
-    .tabs { grid-template-columns: repeat(2, 1fr); }
     .sources ol { columns: 1; }
   }
   @media (max-width: 600px) {
@@ -391,12 +380,6 @@
 </div>
 <div class="player">
 <iframe allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" id="player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/pwZZ6uhGIZo" title="नेपालको “हात्तीमैत्री” महोत्सवमा हात्तीमाथि दुर्व्यवहारको नदेखिएको फुटेज (PETA Asia)"></iframe>
-</div>
-<div aria-label="भिडियोको भाषा" class="tabs" role="tablist">
-<button aria-selected="true" data-id="pwZZ6uhGIZo" data-title="नेपालको “हात्तीमैत्री” महोत्सवमा हात्तीमाथि दुर्व्यवहारको नदेखिएको फुटेज (PETA Asia)" role="tab">अङ्ग्रेजी<small>महोत्सवको नदेखिएको फुटेज</small></button>
-<button aria-selected="false" data-id="qjiPVL23QJQ" data-title="कम्पनीहरूले महोत्सवसँग सम्बन्ध तोडे (PETA Asia, नेपाली)" lang="ne" role="tab">नेपाली<small>कम्पनीहरूले सम्बन्ध तोडे</small></button>
-<button aria-selected="false" data-id="uFEDrOFkkZQ" data-title="चितवन हात्ती महोत्सवको खुलासा (PETA Asia, परम्परागत चिनियाँ)" lang="zh-Hant" role="tab">繁體中文<small>परम्परागत चिनियाँ</small></button>
-<button aria-selected="false" data-id="rddiqmqg8VA" data-title="चितवन हात्ती महोत्सवको खुलासा (PETA Asia, सरलीकृत चिनियाँ)" lang="zh-Hans" role="tab">简体中文<small>सरलीकृत चिनियाँ</small></button>
 </div>
 <p class="credit">भिडियो र तस्बिर: PETA Asia। <a href="https://secure.petaasia.com/page/162344/action/1" rel="noopener" target="_blank">PETA Asia मा थप पढ्नुहोस् र कदम चाल्नुहोस् →</a></p>
 </div>
@@ -603,18 +586,9 @@
     new IntersectionObserver((entries, obs) => {
       if (!entries[0].isIntersecting || started) return;
       started = true; obs.disconnect();
-      player.src = embed(document.querySelector('.tabs button[aria-selected="true"]').dataset.id, '&autoplay=1&mute=1');
+      player.src = embed('pwZZ6uhGIZo', '&autoplay=1&mute=1');
     }, { threshold: 0.5 }).observe(player);
   }
-  // Swap the festival footage between language versions; a chosen video plays straight away
-  document.querySelectorAll('.tabs button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b === btn));
-      started = true;
-      player.src = embed(btn.dataset.id, '&autoplay=1');
-      player.title = btn.dataset.title;
-    });
-  });
 </script>
 <script>
   document.querySelectorAll('.lang-switch a').forEach(function (a) {
